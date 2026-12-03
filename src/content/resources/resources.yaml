@@ -1,0 +1,42 @@
+# Governance documents. Owner: Party Secretary.
+- id: constitution
+  order: 1
+  group: Constitution & Bylaws
+  note: As approved at the CentreBC AGM on June 20, 2026.
+  items:
+    - { title: Constitution, href: "https://www.centrebc.ca/wp-content/uploads/2026/07/Constitution-CentreBC-2026.pdf", format: PDF }
+    - { title: Bylaws, href: "https://www.centrebc.ca/wp-content/uploads/2026/07/Bylaws-of-CentreBC-2026.pdf", format: PDF }
+- id: table-officers
+  order: 2
+  group: "Job descriptions — Table Officers & Independent Adjudicators"
+  note: Elected by members.
+  items:
+    - { title: Leader, href: "https://www.centrebc.ca/wp-content/uploads/2026/03/Job-Description-Leader.docx", format: DOCX }
+    - { title: President, href: "https://www.centrebc.ca/wp-content/uploads/2026/03/Job-Description-President.docx", format: DOCX }
+    - { title: Vice President, href: "https://www.centrebc.ca/wp-content/uploads/2026/03/Job-Description-Vice-President.docx", format: DOCX }
+    - { title: Treasurer, href: "https://www.centrebc.ca/wp-content/uploads/2026/03/Job-Description-Treasurer-and-Financial-Agent.docx", format: DOCX }
+    - { title: Secretary, href: "https://www.centrebc.ca/wp-content/uploads/2026/03/Job-Description-Secretary.docx", format: DOCX }
+    - { title: Director at Large, href: "https://www.centrebc.ca/wp-content/uploads/2026/03/Job-Description-Director-at-Large.docx", format: DOCX }
+    - { title: Independent Adjudicators, href: "https://www.centrebc.ca/wp-content/uploads/2026/03/Job-Description-Independent-Adjudicator.docx", format: DOCX }
+- id: provincial-council
+  order: 3
+  group: "Job descriptions — Provincial Council Chair"
+  note: Elected by Riding Association Presidents.
+  items:
+    - { title: Provincial Council Chair, href: "https://www.centrebc.ca/wp-content/uploads/2026/03/Job-Desription-Provincial-Council-Chair.docx", format: DOCX }
+- id: functional-chairs
+  order: 4
+  group: "Job descriptions — Functional Chairs & Returning Officer"
+  note: Appointed by incoming Table Officers.
+  items:
+    - { title: Communication Chair, href: "https://www.centrebc.ca/wp-content/uploads/2026/03/Job-Description-Communication-Chair.docx", format: DOCX }
+    - { title: Membership Chair, href: "https://www.centrebc.ca/wp-content/uploads/2026/03/Job-Description-Membership-Committee-Chair.docx", format: DOCX }
+    - { title: Policy Committee Chair, href: "https://www.centrebc.ca/wp-content/uploads/2026/03/Job-Description-Policy-Committee-Chair.docx", format: DOCX }
+    - { title: Returning Officer, href: "https://www.centrebc.ca/wp-content/uploads/2026/04/Job-Description-Returning-Officer.pdf", format: PDF }
+- id: riding-associations
+  order: 5
+  group: Riding Associations
+  note: If your riding association is not on the approved list, submit the application form to make it official, gain access to the CRM, take part in electing the Provincial Council Chair and receive internal party communications.
+  items:
+    - { title: Approved Riding Associations (as of June 2026), href: "https://www.centrebc.ca/wp-content/uploads/2026/06/Approved-Riding-Associations-as-of-2026-06-04.docx.pdf", format: PDF }
+    - { title: Riding Association Application, href: "https://www.centrebc.ca/wp-content/uploads/2026/03/CentreBC-Riding-Association-Application-Form-Template-1.docx", format: DOCX }

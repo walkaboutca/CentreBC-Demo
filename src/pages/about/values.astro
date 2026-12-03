@@ -1,0 +1,24 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import { getCollection } from 'astro:content';
+const values = (await getCollection('values')).sort((a, b) => a.data.order - b.data.order);
+---
+<Base title="Our Values" description="The values that guide every CentreBC policy and decision.">
+  <PageHead kicker="About CentreBC" title="Our Values" lede="At CentreBC, we're guided by values that put people first and politics back on track. These principles shape every policy we put forward and every decision we make." />
+  <section class="section">
+    <div class="wrap grid grid-2">
+      {values.map((v, i) => (
+        <article class="card value">
+          <span class="num">{String(i + 1).padStart(2, '0')}</span>
+          <h3>{v.data.title}</h3>
+          <p>{v.data.text}</p>
+        </article>
+      ))}
+    </div>
+  </section>
+</Base>
+<style>
+  .num { font-family: var(--head); font-weight: 800; color: var(--red); }
+  .value h3 { font-size: 1.3rem; margin-top: .2rem; }
+</style>

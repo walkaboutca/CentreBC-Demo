@@ -1,0 +1,42 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import { getTeam, initials } from '../../lib/site';
+const team = await getTeam();
+const leader = team.find((p) => p.data.group === 'leader');
+const others = team.filter((p) => p.data.group !== 'leader');
+---
+<Base title="Our Team" description="Meet the CentreBC leader, executive and chairs.">
+  <PageHead kicker="About CentreBC" title="CentreBC Team" lede="We are moving forward with a shared purpose—addressing the priorities that matter most to British Columbians: affordability, safety, and opportunity." />
+  <section class="section">
+    <div class="wrap">
+      {leader && (
+        <a class="card lead" href="/about/leader">
+          <span class="av big">{initials(leader.data.name)}</span>
+          <span><span class="pill">CentreBC {leader.data.role}</span><h2>{leader.data.name}</h2><p>{leader.data.bio}</p><span class="more">Meet Mike Bernier →</span></span>
+        </a>
+      )}
+      <div class="grid grid-3 people">
+        {others.map((p) => (
+          <article class="card person">
+            {p.data.photo ? <img src={p.data.photo} alt="" class="av" /> : <span class="av" aria-hidden="true">{initials(p.data.name)}</span>}
+            <h3>{p.data.name}</h3>
+            <p class="meta">{p.data.role}</p>
+            {p.data.bio && <details><summary>Read bio</summary><p>{p.data.bio}</p></details>}
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .lead { display: flex; gap: 1.75rem; align-items: center; text-decoration: none; color: inherit; margin-bottom: 2rem; background: var(--mist); border: 0; }
+  .lead h2 { margin: .5rem 0; }
+  .more { color: var(--blue); font-weight: 600; }
+  .av { width: 64px; height: 64px; border-radius: 50%; display: grid; place-items: center; background: var(--navy); color: #fff; font-family: var(--head); font-weight: 800; margin-bottom: 1rem; object-fit: cover; }
+  .av.big { flex: none; width: 120px; height: 120px; font-size: 2.2rem; background: var(--blue); margin: 0; }
+  .person h3 { margin-bottom: .1rem; }
+  .person .meta { margin: 0; }
+  @media (max-width: 640px) { .lead { flex-direction: column; align-items: flex-start; } }
+</style>

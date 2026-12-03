@@ -1,0 +1,30 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import Gateway from '../../components/Gateway.astro';
+import { getCollection } from 'astro:content';
+import { getApps } from '../../lib/site';
+const ridings = (await getCollection('ridings')).sort((a, b) => a.data.name.localeCompare(b.data.name));
+const apps = await getApps();
+const status: Record<string, string> = { approved: 'Approved association', forming: 'Forming', 'seeking-volunteers': 'Seeking volunteers' };
+---
+<Base title="Riding Associations" description="Connect with CentreBC members in your community.">
+  <PageHead kicker="Get involved" title="Join a Riding Association" lede="Connect with CentreBC members in your community and help build our local organization." />
+  <section class="section">
+    <div class="wrap narrow">
+      <p>Tell us where you live and how you would like to get involved. Our team will follow up about your local riding association and the next steps. Not sure which riding you live in? Choose "I'm not sure" on the form and include your postal code so we can help.</p>
+      <Gateway href={apps.ridingInterest} label="Express interest in your riding" />
+      <h2>Riding pages</h2>
+      <div class="grid grid-2">
+        {ridings.map((r) => (
+          <a class="card" href={`/ridings/${r.id}`} style="text-decoration:none;color:inherit">
+            <span class="pill">{status[r.data.status]}</span>
+            <h3 style="margin-top:.6rem">{r.data.name}</h3>
+            <p class="meta">{r.data.region}{r.data.candidate && <> · Candidate: {r.data.candidate}</>}</p>
+          </a>
+        ))}
+      </div>
+      <p class="meta" style="margin-top:1.5rem">See the <a href="/resources">approved riding association list and application form</a>.</p>
+    </div>
+  </section>
+</Base>

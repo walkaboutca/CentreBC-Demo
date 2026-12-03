@@ -1,0 +1,29 @@
+---
+/** Donate. Wording comes from compliance.yaml (Financial Agent only). */
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import Gateway from '../components/Gateway.astro';
+import { getApps, getCompliance } from '../lib/site';
+const apps = await getApps();
+const c = await getCompliance();
+const k = c.contributions;
+---
+<Base title="Make a Donation" description="Support CentreBC with a contribution.">
+  <PageHead kicker="Get involved" title="Make a Donation" lede="Your contribution helps build a balanced, practical alternative for British Columbia." />
+  <section class="section">
+    <div class="wrap narrow">
+      <div class="card limit">
+        <span class="kicker">Before you get started</span>
+        <p class="big">You can donate a maximum of <strong>{k.annualLimit}</strong> in {k.year}.</p>
+        <ul class="checklist">{k.rules.map((r) => <li>{r}</li>)}</ul>
+        <p>{k.methods}</p>
+      </div>
+      <Gateway href={apps.donate} label="Continue to donate" note="You'll choose your amount and payment method on our secure donation form. A receipt is emailed to you." />
+      <p class="meta">Thank you for your support.</p>
+    </div>
+  </section>
+</Base>
+<style>
+  .limit { background: var(--mist); border: 0; }
+  .big { font-size: 1.3rem; color: var(--navy); }
+</style>

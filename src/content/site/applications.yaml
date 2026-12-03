@@ -1,0 +1,15 @@
+# APPLICATION LAYER — where money and personal data are handled.
+# Owner: Platform owner (with Financial Agent sign-off for donate/membership).
+#
+# The brochure site never collects payments or personal information itself.
+# Every "Donate / Join / Volunteer / Express interest" button sends people to
+# one of these secure external forms. Today they point at the live forms on
+# centrebc.ca; switching to Qomon later means changing these lines only.
+provider: "centrebc.ca (WordPress forms) — planned: Qomon"
+donate: "https://www.centrebc.ca/donate/"
+membership: "https://www.centrebc.ca/membership/"
+volunteer: "https://www.centrebc.ca/volunteer/"
+ridingInterest: "https://www.centrebc.ca/join-a-riding-association/"
+candidateInterest: "https://www.centrebc.ca/interested-in-becoming-a-candidate/"
+contact: "https://www.centrebc.ca/contact/"
+newsletter: "https://www.centrebc.ca/contact/"

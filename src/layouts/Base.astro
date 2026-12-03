@@ -1,0 +1,54 @@
+---
+/**
+ * Site frame. Owner: Platform owner. Editors cannot change this file.
+ * The prototype banner, noindex tag and compliance footer live here so they
+ * appear on every page and cannot be removed by a content edit.
+ */
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { getSettings } from '../lib/site';
+
+interface Props { title: string; description?: string }
+const { title, description } = Astro.props;
+const s = await getSettings();
+const fullTitle = title === s.name ? `${s.name} | ${s.tagline}` : `${title} | ${s.name}`;
+const PROTOTYPE = import.meta.env.PUBLIC_PROTOTYPE !== 'false';
+---
+<!doctype html>
+<html lang="en-CA">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    {description && <meta name="description" content={description} />}
+    {PROTOTYPE && <meta name="robots" content="noindex, nofollow" />}
+    <meta property="og:title" content={fullTitle} />
+    {description && <meta property="og:description" content={description} />}
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    {PROTOTYPE && (
+      <div class="proto" role="note">
+        <div class="wrap">
+          <strong>Prototype</strong> — not the official CentreBC website. Built to demonstrate a role-based, developer-free site.
+          <a href="/how-it-works">How it works</a>
+        </div>
+      </div>
+    )}
+    {s.announcement.enabled && (
+      <a class="announce" href={s.announcement.href}>{s.announcement.text} →</a>
+    )}
+    <Header />
+    <main id="main"><slot /></main>
+    <Footer />
+  </body>
+</html>
+
+<style>
+  .proto { background: #fff7d6; border-bottom: 1px solid #f0dc8a; color: #5a4a00; font-size: .9rem; padding: .5rem 0; }
+  .proto a { color: #5a4a00; font-weight: 600; margin-left: .35rem; }
+  .announce { display: block; text-align: center; background: var(--red); color: #fff; font-family: var(--head); font-weight: 700; font-size: .9rem; padding: .55rem 1rem; text-decoration: none; }
+  .announce:hover { background: #b9322a; color: #fff; }
+</style>

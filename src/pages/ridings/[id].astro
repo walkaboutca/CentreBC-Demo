@@ -1,0 +1,31 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import Gateway from '../../components/Gateway.astro';
+import { getCollection, render } from 'astro:content';
+import { getApps, getNews, fmtDate } from '../../lib/site';
+
+export async function getStaticPaths() {
+  return (await getCollection('ridings')).map((r) => ({ params: { id: r.id }, props: { r } }));
+}
+const { r } = Astro.props;
+const { Content } = await render(r);
+const apps = await getApps();
+const news = (await getNews()).filter((n) => n.data.riding?.id === r.id);
+---
+<Base title={r.data.name} description={`CentreBC in ${r.data.name}.`}>
+  <PageHead kicker={`Riding association · ${r.data.region}`} title={r.data.name} lede={r.data.candidate ? `CentreBC candidate: ${r.data.candidate}` : undefined} />
+  <section class="section">
+    <div class="wrap narrow prose">
+      <Content />
+      <Gateway href={apps.ridingInterest} label={`Get involved in ${r.data.name}`} />
+      {r.data.contactEmail && <p>Contact the riding association: <a href={`mailto:${r.data.contactEmail}`}>{r.data.contactEmail}</a></p>}
+      {news.length > 0 && (
+        <>
+          <h2>Local news</h2>
+          <ul>{news.map((n) => <li><a href={`/news/${n.id}`}>{n.data.title}</a> <span class="meta">— {fmtDate(n.data.date)}</span></li>)}</ul>
+        </>
+      )}
+    </div>
+  </section>
+</Base>

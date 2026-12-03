@@ -1,0 +1,41 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import Gateway from '../components/Gateway.astro';
+import { getApps, getCompliance } from '../lib/site';
+const apps = await getApps();
+const m = (await getCompliance()).membership;
+const benefits = [
+  ['Shape the future of BC', 'Contribute ideas and influence party direction at conventions and forums.'],
+  ['Have your voice heard', 'Vote in key decisions, from leadership races to executive council roles to party policies and platforms.'],
+  ['Choose your local candidate', 'Have a direct say in who represents CentreBC in your riding.'],
+  ['Stay informed', 'Receive insider updates, e-newsletters, and invitations to members-only events.'],
+  ['Develop as a leader', 'Volunteer, serve on committees, join your riding association or even step forward as a candidate.'],
+  ['Build community', 'Connect with a growing network of like-minded British Columbians who believe in pragmatic, people-first solutions.'],
+];
+---
+<Base title="Become a Member" description="Join CentreBC.">
+  <PageHead kicker="Get involved" title="Join CentreBC" lede={`Membership is ${m.fee} ${m.term}. Be part of building a safer, more affordable, and more prosperous British Columbia.`} />
+  <section class="section">
+    <div class="wrap two">
+      <div>
+        <h2>Membership benefits</h2>
+        <div class="grid grid-2">{benefits.map(([t, d]) => <div class="card"><h3>{t}</h3><p>{d}</p></div>)}</div>
+      </div>
+      <aside>
+        <div class="card elig">
+          <h3>To become a member, you must:</h3>
+          <ul class="checklist">{m.eligibility.map((e) => <li>{e}</li>)}</ul>
+          <p class="meta">{m.refundNote}</p>
+        </div>
+        <Gateway href={apps.membership} label={`Join for ${m.fee}`} note="Already a member? You can renew on the same form." />
+      </aside>
+    </div>
+  </section>
+</Base>
+<style>
+  .two { display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: 3rem; align-items: start; }
+  .elig { background: var(--mist); border: 0; }
+  .two .card p { font-size: 1rem; }
+  @media (max-width: 900px) { .two { grid-template-columns: 1fr; } }
+</style>

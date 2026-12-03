@@ -1,0 +1,57 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import { getCollection, render } from 'astro:content';
+import { getPage } from '../lib/site';
+const page = await getPage('platform');
+const { Content } = await render(page);
+const topics = (await getCollection('platform')).sort((a, b) => a.data.number - b.data.number);
+const stats = (page.data.highlights ?? []).map((h) => { const [n, t] = h.split('|'); return { n: n.trim(), t: (t ?? '').trim() }; });
+---
+<Base title="Platform 2026" description={page.data.description}>
+  <PageHead kicker="Platform 2026" title={page.data.title} lede={page.data.lede} />
+
+  <section class="section tint">
+    <div class="wrap grid grid-3">
+      {stats.map((s) => <div class="card stat"><span class="n">{s.n}</span><p>{s.t}</p></div>)}
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap topics">
+      <nav class="toc" aria-label="Platform topics">
+        <p class="kicker">Explore by topic</p>
+        <ol>{topics.map((t) => <li><a href={`#${t.id}`}>{t.data.title}</a></li>)}</ol>
+      </nav>
+      <div>
+        {topics.map((t) => (
+          <section id={t.id} class="topic">
+            <span class="num">{String(t.data.number).padStart(2, '0')}</span>
+            <h2>{t.data.title}</h2>
+            <p class="lede">{t.data.summary}</p>
+            <div class="grid grid-2">
+              {t.data.commitments.map((c) => <div class="card"><h3>{c.title}</h3><p>{c.text}</p></div>)}
+            </div>
+          </section>
+        ))}
+        <section class="topic prose"><Content /></section>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .stat .n { font-family: var(--head); font-weight: 800; font-size: 2.6rem; color: var(--blue); line-height: 1; display: block; margin-bottom: .5rem; }
+  .topics { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 3rem; align-items: start; }
+  .toc { position: sticky; top: 100px; }
+  .toc ol { padding-left: 1.2rem; margin: 0; }
+  .toc li { margin-bottom: .45rem; font-weight: 600; }
+  .toc a { color: var(--navy); text-decoration: none; }
+  .toc a:hover { color: var(--blue); }
+  .topic { padding-bottom: 3rem; margin-bottom: 3rem; border-bottom: 1px solid var(--line); scroll-margin-top: 100px; }
+  .topic:last-child { border-bottom: 0; }
+  .num { font-family: var(--head); font-weight: 800; color: var(--red); font-size: 1rem; }
+  .topic .card h3 { font-size: 1.05rem; }
+  .topic .card p { font-size: 1rem; }
+  @media (max-width: 900px) { .topics { grid-template-columns: 1fr; } .toc { position: static; } }
+</style>

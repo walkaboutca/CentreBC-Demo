@@ -1,0 +1,55 @@
+name: Website change request
+description: Ask for a change to the CentreBC website, in plain English.
+title: "Website: "
+labels: ["website-request"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Describe the change as you would to a colleague. An editor will review your request,
+        then the AI assistant drafts it and a preview is built for approval before anything goes live.
+
+        **Donation limits, membership terms and the authorization statement** can only be changed by the Financial Agent.
+        **The privacy policy** can only be changed by the Party Secretary.
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What kind of change?
+      options:
+        - News post or announcement
+        - Update existing page text
+        - Team member added / changed / removed
+        - Riding association page
+        - Event
+        - Fix a typo or broken link
+        - Something else
+    validations:
+      required: true
+  - type: input
+    id: where
+    attributes:
+      label: Which page?
+      description: Paste the page address, or describe it (e.g. "Our Team page").
+  - type: textarea
+    id: what
+    attributes:
+      label: What should change?
+      description: Include every fact needed — names, dates, places, exact wording. The assistant will not invent details.
+      placeholder: "Add a news post: CentreBC town hall in Kamloops, Saturday January 17, 2027, 2–4 pm at the Kamloops Library. Mike Bernier will attend. Free, all welcome."
+    validations:
+      required: true
+  - type: dropdown
+    id: urgency
+    attributes:
+      label: How soon?
+      options:
+        - Normal (within a few days)
+        - Today
+        - Time-critical (tell the comms lead directly too)
+  - type: checkboxes
+    id: confirm
+    attributes:
+      label: Confirmation
+      options:
+        - label: The facts above are accurate and approved for public release.
+          required: true

@@ -1,0 +1,39 @@
+# VALIDATE — runs on every pull request. Make this a required check.
+# 1. The site must build (every content file must fit the content model).
+# 2. Compliance wording must not be past its review date.
+# 3. Changes drafted by the AI may only touch content it is allowed to edit.
+name: Validate
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Content model and compliance checks
+        run: npm run check:content
+      - name: Type check
+        run: npx astro check
+      - name: Build site
+        run: npm run build
+
+      - name: AI editor stayed inside its lane
+        if: github.event_name == 'pull_request' && startsWith(github.head_ref, 'content/')
+        run: |
+          git diff --name-only "origin/${{ github.base_ref }}...HEAD" > changed.txt
+          echo "Files changed:"; cat changed.txt
+          node scripts/check-ai-scope.mjs changed.txt

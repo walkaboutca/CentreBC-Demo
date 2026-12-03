@@ -1,0 +1,38 @@
+---
+/** Renders any long-form page from src/content/pages/<id>.md */
+import Base from '../layouts/Base.astro';
+import PageHead from './PageHead.astro';
+import { render } from 'astro:content';
+import { getPage, fmtDate } from '../lib/site';
+
+interface Props { id: string; kicker?: string; highlightsTitle?: string }
+const { id, kicker, highlightsTitle } = Astro.props;
+const page = await getPage(id);
+const { Content } = await render(page);
+const d = page.data;
+---
+<Base title={d.title} description={d.description}>
+  <PageHead kicker={kicker} title={d.title} lede={d.lede} />
+  <section class="section">
+    <div class="wrap layout" class:list={[{ solo: !d.highlights }]}>
+      <article class="prose">
+        {d.approved && <p class="meta">Approved {fmtDate(d.approved)}</p>}
+        <Content />
+        <slot />
+      </article>
+      {d.highlights && (
+        <aside class="card side">
+          {highlightsTitle && <h3>{highlightsTitle}</h3>}
+          <ul class="checklist">{d.highlights.map((h) => <li>{h}</li>)}</ul>
+        </aside>
+      )}
+    </div>
+  </section>
+</Base>
+
+<style>
+  .layout { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 3rem; align-items: start; }
+  .layout.solo { grid-template-columns: minmax(0, 1fr); }
+  .side { position: sticky; top: 100px; background: var(--mist); border: 0; }
+  @media (max-width: 900px) { .layout { grid-template-columns: 1fr; } .side { position: static; order: -1; } }
+</style>

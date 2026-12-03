@@ -1,0 +1,27 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import { getNews, fmtDate } from '../../lib/site';
+const news = await getNews();
+const label: Record<string, string> = { 'news-release': 'News release', 'in-the-news': 'In the news', 'riding-update': 'Riding update', event: 'Event' };
+---
+<Base title="News" description="News releases and updates from CentreBC.">
+  <PageHead kicker="CentreBC" title="News" />
+  <section class="section">
+    <div class="wrap narrow list">
+      {news.map((n) => (
+        <a class="item" href={`/news/${n.id}`}>
+          <span class="meta"><span class="pill">{label[n.data.category]}</span> {fmtDate(n.data.date)}</span>
+          <h2>{n.data.title}</h2>
+          <p>{n.data.summary}</p>
+        </a>
+      ))}
+    </div>
+  </section>
+</Base>
+<style>
+  .item { display: block; text-decoration: none; color: inherit; padding: 1.75rem 0; border-bottom: 1px solid var(--line); }
+  .item h2 { font-size: 1.35rem; margin: .5rem 0; }
+  .item:hover h2 { color: var(--blue); }
+  .item p { margin: 0; }
+</style>

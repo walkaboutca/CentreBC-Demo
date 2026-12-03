@@ -1,0 +1,64 @@
+---
+/** Footer. The authorization line comes from compliance.yaml (Financial Agent only). */
+import { getSettings, getCompliance, getApps } from '../lib/site';
+const s = await getSettings();
+const c = await getCompliance();
+const apps = await getApps();
+---
+<section class="join">
+  <div class="wrap join-inner">
+    <div>
+      <span class="kicker">Be a part of the movement</span>
+      <h2>Get involved today.</h2>
+    </div>
+    <div class="btn-row">
+      <a class="btn btn-light" href="/membership">Become a Member</a>
+      <a class="btn btn-red" href="/donate">Donate</a>
+      <a class="btn btn-ghost on-dark" href="/volunteer">Volunteer</a>
+    </div>
+  </div>
+</section>
+<footer class="site-footer">
+  <div class="wrap cols">
+    <div>
+      <p class="word">Centre<span>BC</span></p>
+      <p>{s.contact.email && <a href={`mailto:${s.contact.email}`}>{s.contact.email}</a>}<br />
+        {s.contact.phone && <a href={`tel:${s.contact.phone.replace(/\D/g, '')}`}>{s.contact.phone}</a>}</p>
+      <p>{s.contact.mailing.map((l) => <>{l}<br /></>)}</p>
+    </div>
+    <div>
+      <p class="h">Media inquiries</p>
+      <p><a href={`mailto:${s.contact.mediaEmail}`}>{s.contact.mediaEmail}</a></p>
+      <p class="h">Follow us</p>
+      <ul class="social">{s.social.map((x) => <li><a href={x.href} rel="noopener">{x.name}</a></li>)}</ul>
+    </div>
+    <div>
+      <p class="h">Stay informed</p>
+      <p>Get updates from CentreBC by email.</p>
+      <a class="btn btn-light" href={apps.newsletter}>Sign up for updates</a>
+    </div>
+  </div>
+  <div class="wrap legal">
+    <p class="auth">{c.authorization}</p>
+    <p><a href="/privacy">Privacy Policy</a> · <a href="/how-it-works">About this prototype</a></p>
+  </div>
+</footer>
+
+<style>
+  .join { background: linear-gradient(135deg, var(--navy), var(--blue)); color: #fff; padding: 3rem 0; }
+  .join h2 { color: #fff; margin: 0; }
+  .join .kicker { color: #ffb3ad; }
+  .join-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.5rem; }
+  .on-dark { color: #fff; }
+  .on-dark:hover { background: #fff; color: var(--navy); border-color: #fff; }
+  .site-footer { background: #1b2438; color: #c9d1e3; padding: 3rem 0 1.5rem; font-size: 1rem; }
+  .site-footer a:not(.btn) { color: #fff; }
+  .cols { display: grid; gap: 2rem; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+  .word { font-family: var(--head); font-weight: 800; font-size: 1.4rem; color: #fff; margin-bottom: .6rem; }
+  .word span { color: #8fb0f0; }
+  .h { font-family: var(--head); font-weight: 700; color: #fff; font-size: .8rem; letter-spacing: .1em; text-transform: uppercase; margin-bottom: .3rem; }
+  .social { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: .4rem 1rem; }
+  .legal { border-top: 1px solid rgba(255,255,255,.12); margin-top: 2rem; padding-top: 1.25rem; display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem 2rem; font-size: .9rem; }
+  .legal p { margin: 0; }
+  .auth { color: #fff; }
+</style>

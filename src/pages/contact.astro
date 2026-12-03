@@ -1,0 +1,21 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import Gateway from '../components/Gateway.astro';
+import { getApps, getSettings } from '../lib/site';
+const s = await getSettings();
+const apps = await getApps();
+---
+<Base title="Contact" description="Contact CentreBC.">
+  <PageHead kicker="CentreBC" title="Contact Us" lede="We would love to hear from you." />
+  <section class="section">
+    <div class="wrap grid grid-3">
+      <div class="card"><h3>General</h3><p><a href={`mailto:${s.contact.email}`}>{s.contact.email}</a>{s.contact.phone && <><br /><a href={`tel:${s.contact.phone.replace(/\D/g, '')}`}>{s.contact.phone}</a></>}</p></div>
+      <div class="card"><h3>Media inquiries</h3><p><a href={`mailto:${s.contact.mediaEmail}`}>{s.contact.mediaEmail}</a></p></div>
+      <div class="card"><h3>Mail</h3><p>{s.contact.mailing.map((l) => <>{l}<br /></>)}</p></div>
+    </div>
+    <div class="wrap narrow">
+      <Gateway href={apps.contact} label="Send us a message" note="For more information, or to hear about an upcoming CentreCurious event." />
+    </div>
+  </section>
+</Base>

@@ -1,0 +1,55 @@
+# AI EDITOR
+# Runs only when an editor adds the `ai-draft` label to a website change request.
+# Claude drafts the change on a new branch and opens a pull request.
+# It never merges: a human approves every change (see CODEOWNERS).
+name: AI editor
+
+on:
+  issues:
+    types: [labeled]
+  issue_comment:
+    types: [created]
+
+concurrency:
+  group: ai-editor-${{ github.event.issue.number }}
+  cancel-in-progress: false
+
+jobs:
+  draft:
+    # Labelled ai-draft, or an editor replies "@claude ..." on a request/PR to revise.
+    if: >
+      (github.event_name == 'issues' && github.event.label.name == 'ai-draft') ||
+      (github.event_name == 'issue_comment' && contains(github.event.comment.body, '@claude'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: write
+      pull-requests: write
+      issues: write
+      id-token: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      - uses: anthropics/claude-code-action@v1
+        env:
+          GH_TOKEN: ${{ github.token }}
+        with:
+          # Use ONE of these. The OAuth token runs on a Claude Pro/Max subscription
+          # (create it with `claude setup-token`); the API key bills per use.
+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
+          label_trigger: ai-draft
+          branch_prefix: content/
+          use_sticky_comment: true
+          claude_args: >-
+            --max-turns 30
+            --allowedTools "Read,Glob,Grep,Edit,Write,Bash(npm run build),Bash(npm run check:content),Bash(git status),Bash(git diff:*),Bash(gh pr create:*)"

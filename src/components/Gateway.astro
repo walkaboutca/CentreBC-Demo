@@ -1,0 +1,25 @@
+---
+/**
+ * Hand-off to the APPLICATION LAYER. The brochure site never collects money
+ * or personal data; it explains, then sends people to the secure form.
+ */
+import { getApps } from '../lib/site';
+interface Props { href: string; label: string; note?: string }
+const { href, label, note } = Astro.props;
+const apps = await getApps();
+---
+<div class="gateway">
+  <div>
+    <p class="g-title">{label}</p>
+    <p class="g-note">{note ?? 'You will continue to our secure form to finish.'}</p>
+    <p class="g-prov">Secure form provided by: {apps.provider}</p>
+  </div>
+  <a class="btn btn-red" href={href} rel="noopener">{label} →</a>
+</div>
+
+<style>
+  .gateway { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.25rem; background: #fff; border: 2px solid var(--blue); border-radius: 14px; padding: 1.5rem; margin: 1.5rem 0; }
+  .g-title { font-family: var(--head); font-weight: 700; color: var(--navy); font-size: 1.2rem; margin: 0 0 .2rem; }
+  .g-note { margin: 0; color: var(--muted); }
+  .g-prov { margin: .35rem 0 0; font-size: .82rem; color: var(--muted); }
+</style>

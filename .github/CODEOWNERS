@@ -1,0 +1,25 @@
+# WHO MUST APPROVE WHAT
+# GitHub requires an approving review from the listed owner before a change to
+# these paths can be merged (once "Require review from Code Owners" is on).
+# Later rules override earlier ones.
+#
+# Prototype: every role is held by @walkaboutca. In production, replace each
+# handle with a team in a CentreBC GitHub organization, e.g.
+#   @centrebc/platform  @centrebc/comms  @centrebc/finance  @centrebc/secretary
+
+# Platform owner — code, layout, styles, workflows, AI rules (default)
+*                                         @walkaboutca
+
+# Communications editors — everyday content
+/src/content/                             @walkaboutca
+
+# Party Secretary — privacy policy and governance documents
+/src/content/pages/privacy.md             @walkaboutca
+/src/content/resources/                   @walkaboutca
+
+# Financial Agent — election-finance wording and where money is collected
+/src/content/compliance/                  @walkaboutca
+/src/content/site/applications.yaml       @walkaboutca
+/src/pages/donate.astro                   @walkaboutca
+/src/pages/membership.astro               @walkaboutca
+/src/components/Footer.astro              @walkaboutca

@@ -1,0 +1,20 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import Gateway from '../components/Gateway.astro';
+import { getApps } from '../lib/site';
+const apps = await getApps();
+---
+<Base title="Volunteer" description="Volunteer with CentreBC.">
+  <PageHead kicker="Get involved" title="Volunteer with CentreBC" lede="Your time and energy can make a meaningful impact, supporting CentreBC outreach, community events, communications, and more." />
+  <section class="section">
+    <div class="wrap narrow">
+      <div class="grid grid-3">
+        <div class="card"><h3>Outreach</h3><p>Talk with neighbours and help us listen to what matters in your community.</p></div>
+        <div class="card"><h3>Events</h3><p>Help organize town halls, fundraisers and community gatherings.</p></div>
+        <div class="card"><h3>Communications</h3><p>Writing, design, social media, photography and video.</p></div>
+      </div>
+      <Gateway href={apps.volunteer} label="Sign up to volunteer" note="Tell us your skills and what you'd like to do. Our team will follow up." />
+    </div>
+  </section>
+</Base>

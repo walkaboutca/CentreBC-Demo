@@ -1,0 +1,32 @@
+# COMPLIANCE WORDING — Owner: Financial Agent ONLY.
+# Changes to this file cannot be merged without the Financial Agent's approval
+# (enforced by .github/CODEOWNERS). The AI editor is not permitted to touch it.
+
+# Shown in the footer of every page.
+# Copied verbatim from the live site. Uses "Centre BC" (with a space) — confirm
+# which spelling matches the party's registration with Elections BC.
+authorization: "Authorized by Craig Crawford, financial agent for Centre BC, finance@centrebc.ca"
+
+# The build warns once this date passes, so limits are re-checked each year.
+reviewBy: 2027-01-01
+
+contributions:
+  year: 2026
+  annualLimit: "$1,513.29"
+  rules:
+    - Elections BC limits the amount you can donate per year to a political party.
+    - To donate, you must be a resident of British Columbia and either a Canadian citizen or permanent resident of Canada.
+    - You can donate the full amount to CentreBC even if you have donated to other political parties or candidates this year.
+    - Contributions towards a CentreBC constituency association or candidate count towards your annual maximum and are not refundable.
+  methods: "Donations can be made by credit card, e-transfer or cheque — only from a personal bank account or personal credit card."
+
+membership:
+  fee: "$20"
+  term: "per year"
+  eligibility:
+    - Be a resident of British Columbia
+    - Be either a Canadian citizen or a permanent resident of Canada
+    - Be 14 years of age or older
+    - Not be a member or supporter of any other provincial political party in BC
+    - Agree to uphold the values and principles of CentreBC
+  refundNote: "Membership fees are non-refundable. Membership is contingent on payment of dues and approval by the party's board of directors."

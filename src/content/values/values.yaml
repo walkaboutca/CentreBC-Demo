@@ -1,0 +1,29 @@
+# Core values. Owner: Communications. Order controls display order.
+- id: social-investment
+  order: 1
+  title: Social Investment
+  text: "We believe in investing in people at every stage of life. That means ensuring families and individuals have access to affordable housing, quality healthcare, childcare, education, and mental health supports—and that seniors can age with dignity and security. Strong social systems create strong communities where everyone, from children to elders, has the opportunity to thrive."
+- id: informed-leadership
+  order: 2
+  title: Informed Leadership
+  text: "CentreBC leads with evidence, transparency, and integrity. Our decisions are guided by research, fiscal responsibility, and a deep understanding of the challenges facing British Columbians. Leadership means listening first, acting thoughtfully, and always putting people and families ahead of partisanship."
+- id: economic-prosperity
+  order: 3
+  title: Economic Prosperity
+  text: "True prosperity means building a balanced, sustainable economy that supports good jobs, innovation, and opportunity for all. We champion small business, responsible resource development, and investments that help families build secure futures. A prosperous British Columbia is one where growth strengthens both our economy and our quality of life."
+- id: respect-and-collaboration
+  order: 4
+  title: Respect and Collaboration
+  text: "Respect is at the heart of how we work. We believe in strengthening relationships between Indigenous communities, public land users, private property owners, and families who depend on these lands. Through cooperation, understanding, and shared purpose, we can find solutions that serve all British Columbians—today and for generations to come."
+- id: youth-and-the-future
+  order: 5
+  title: Youth and the Future
+  text: "CentreBC believes the future of British Columbia depends on empowering our youth today. By investing in education, skills development, and opportunities for meaningful work and leadership, we help young people build the confidence and capacity to shape the province they will inherit. When youth thrive—innovating, contributing, and believing in their future—so does British Columbia."
+- id: meaningful-conversation
+  order: 6
+  title: Meaningful Conversation
+  text: "We're committed to restoring civility in politics and fostering open, honest dialogue. CentreBC values thoughtful discussion, respectful debate, and collaboration across differences. We believe real progress happens when everyone—parents, youth, workers, seniors, the business community, and other stakeholders—has a seat at the table and a voice in shaping solutions for the province we share."
+- id: vibrant-communities
+  order: 7
+  title: Vibrant Communities
+  text: "CentreBC believes that thriving communities are built on more than infrastructure—they're built on creativity, culture, and connection. We support investment in the arts, local events, and creative industries that bring people together, spark innovation, and celebrate the diversity of our province. When communities are vibrant and expressive, they attract talent, strengthen belonging, and enhance the quality of life for everyone in British Columbia."

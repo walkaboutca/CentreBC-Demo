@@ -1,0 +1,50 @@
+[
+ {"title": "Economy & Affordability", "summary": "More money in your pocket, more homes people can afford, and an economy that supports the services we all rely on.", "commitments": [
+  ["Income tax relief", "Lower the first income tax bracket rate from 5.6% to 5.06% on January 1, 2027, saving a two-income family about $540 a year."],
+  ["More help for renters", "Raise the renter's tax credit from $400 to $600 a year. Households earning up to $80,000 receive the full credit; those earning up to $100,000 receive a partial credit. Index the credit to inflation."],
+  ["Build homes faster", "By January 1, 2028, set provincial standards of six months for rezonings and eight weeks for building permits, with fees refunded when deadlines are missed. Double BC Builds to 20,000 below-market homes by 2031."],
+  ["Affordable childcare", "Create 20,000 new $10-a-day childcare spaces by 2030, starting in communities with the longest waitlists."],
+  ["Jobs and trade", "Invest an additional $60 million a year in skilled trades training and double BC's exports outside the United States by 2033."],
+  ["Getting around", "Fund a 15% increase in transit service by 2030 and create a refundable BC Commuter Credit for 15% back on monthly and annual transit passes and BC Ferries multi-trip fares."]]},
+ {"title": "Health Care", "summary": "A family doctor or care team, shorter waits you can see, and care when people need it.", "commitments": [
+  ["Primary care for everyone who wants it", "By the end of 2031, provide a family doctor or nurse practitioner team for everyone who wants one. From 2029, no one waits more than 12 months."],
+  ["More public care", "Add 600 nurse practitioner positions by 2030 and expand assessment of internationally trained family doctors to 200 a year by 2028."],
+  ["Shorter waits", "Create a public health dashboard by spring 2028 and add 15,000 scheduled surgeries a year by 2030/31. Add five MRI machines in public hospitals."],
+  ["Keep emergency rooms open", "Make the rural retention bonus permanent and establish a $25 million annual rural ER stabilization fund. Cut unplanned ER closure hours in half by 2029/30."],
+  ["Support family caregivers", "Create a $400 monthly benefit for about 9,000 eligible family caregivers of high-need people with low or modest incomes."],
+  ["Treatment and recovery", "Add 150 detox beds and 500 treatment and recovery beds by 2030, opened as staff are hired."]]},
+ {"title": "Education", "summary": "Schools that keep up, early help in reading and math, and support for families before problems become crises.", "commitments": [
+  ["More permanent classrooms", "Open 25,000 new school seats by 2031 using standard designs and pre-fabricated additions."],
+  ["More support in schools", "Reach one counsellor for every 400 students and add 1,500 education assistants by 2030."],
+  ["Reading and math with confidence", "Extend early screening to math from kindergarten to Grade 3 by 2028, add about 250 literacy and numeracy coaches, and publish district results annually."],
+  ["Clear report cards", "Bring back letter grades with written comments for Grades 4 to 9 from September 2028."],
+  ["School food", "Expand school food programs to reach 40% of students by 2030."],
+  ["Families get help earlier", "Invest $100 million a year in family support and early intervention by 2030/31, delivered by communities and Indigenous organizations."]]},
+ {"title": "Public Safety", "summary": "Safe streets, strong policing, housing and treatment, and communities prepared for fire, floods and heat.", "commitments": [
+  ["More police", "Hire 100 additional provincial RCMP officers a year for five years and expand BC-based police training."],
+  ["Cases seen through", "Add 60 Crown prosecutors with support staff by 2030/31, and make the extortion task force permanent."],
+  ["Safer downtowns", "Fund safety and outreach teams in 20 BC downtowns by 2028, with municipal and business association oversight and cost sharing."],
+  ["Housing with care", "Build 1,000 supportive homes with on-site health care and clear conduct rules, fund 1,500 rent supplements, and add 400 complex-care spaces by 2030/31."],
+  ["Wildfire prevention", "Restore FireSmart grants to $40 million a year, guaranteed in law for five years."],
+  ["Results you can check", "Publish a quarterly public safety dashboard from April 1, 2027, covering treatment waits, homelessness, overdose deaths, disorder complaints and housing outcomes."]]},
+ {"title": "Environment & Climate", "summary": "Honest targets, clean power, lower energy bills, and protection for the parks and water that make BC home.", "commitments": [
+  ["Accountable climate targets", "Set a 2030 milestone of emissions 20% below 2007, maintain the 2040 and 2050 targets, and establish an independent Climate Accountability Office."],
+  ["Clean power with First Nations", "Hold an annual competitive call for at least 3,000 gigawatt-hours of clean power, with First Nations partners in every winning project."],
+  ["Home upgrades without upfront costs", "Enable low fixed-rate loans repaid over up to 20 years through property tax or BC Hydro bills for heat pumps, insulation and solar. Support about 25,000 homes by 2030/31."],
+  ["Charge across BC", "Install fast chargers at least every 80 kilometres on main highways by 2030, adding about 1,500 fast-charging ports."],
+  ["Clean water", "Work with the First Nations Health Authority and Ottawa to end long-term drinking water advisories in BC First Nations communities by 2029, with a provincial top-up of $25 million a year."],
+  ["Parks and trails", "Build 1,000 new provincial campsites by 2030 and create a $15 million annual trails fund by 2028."]]},
+ {"title": "Good Government", "summary": "Decisions explained, public results, and a path to balance checked independently.", "commitments": [
+  ["One public scorecard", "Track platform commitments every three months, with targets and dates, and invite the Auditor General to check the numbers annually."],
+  ["Freedom of information", "Scrap the $10 request fee on day one, clear the overdue backlog by 2028, and answer 90% of requests on time within two years."],
+  ["Open contracts", "Publish contracts and project agreements over $10 million in full within 30 days, with plain-language summaries."],
+  ["First Nations and certainty", "Pursue negotiated modern treaties, protect private land and homeowners, and publish draft agreements at least 60 days before signing."],
+  ["Independent budget oversight", "Create an Independent Budget Officer reporting to the legislature and put the path to a balanced budget by 2034/35 into law."]]},
+ {"title": "AI & the Future of Work", "summary": "Help workers retrain, build a made-in-Canada AI economy, and set clear protections for people and children.", "commitments": [
+  ["Retraining before jobs change", "From September 2027, offer eligible workers aged 40 and over up to $2,000 on top of the StrongerBC future skills grant, funding 2,500 people a year."],
+  ["Skills partnerships", "Establish seven partnerships among employers, unions and colleges by 2028 to retrain workers in sectors affected by AI."],
+  ["Data centres pay their way", "Require new power allocations to cover their full power costs from 2027. Sites over 10 megawatts need waste-heat reuse plans."],
+  ["Human oversight", "Introduce a Trustworthy Government AI Act by spring 2027, with human review of significant decisions, impact assessments, explanations and appeals."],
+  ["AI-ready schools", "Set a provincial standard by September 2027, centrally review classroom AI tools for privacy, and provide every teacher a paid AI development day by 2028."],
+  ["Online safety for children", "Prepare a BC law with age limits and safety duties for social media and AI companion chatbots by 2027, taking effect if federal protections are not in force."]]}
+]

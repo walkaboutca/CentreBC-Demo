@@ -1,0 +1,25 @@
+# Site-wide settings. Owner: Communications.
+name: CentreBC
+tagline: Balanced government for British Columbia
+
+# The banner across the top of every page. Turn off between campaigns.
+announcement:
+  enabled: false
+  text: "Election On! Donate Today!"
+  href: /donate
+
+contact:
+  email: contact@centrebc.ca
+  mediaEmail: media@centrebc.ca
+  phone: "236-662-1804"
+  mailing:
+    - P.O. Box 19178, RPO Fourth Ave.
+    - Vancouver, BC V6K 4R8
+
+social:
+  - { name: X, href: "https://x.com/VoteCentreBC" }
+  - { name: Facebook, href: "https://www.facebook.com/VoteCentreBC/" }
+  - { name: Instagram, href: "https://www.instagram.com/votecentrebc" }
+  - { name: Threads, href: "https://www.threads.com/@votecentrebc" }
+  - { name: LinkedIn, href: "https://www.linkedin.com/company/centrebc/" }
+  - { name: Bluesky, href: "https://bsky.app/profile/centrebc.ca" }

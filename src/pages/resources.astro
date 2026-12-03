@@ -1,0 +1,31 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import { getCollection } from 'astro:content';
+const groups = (await getCollection('resources')).sort((a, b) => a.data.order - b.data.order);
+---
+<Base title="Resources" description="CentreBC constitution, bylaws, job descriptions and riding association documents.">
+  <PageHead kicker="For members" title="Resources" />
+  <section class="section">
+    <div class="wrap narrow">
+      {groups.map((g) => (
+        <section class="group">
+          <h2>{g.data.group}</h2>
+          {g.data.note && <p class="meta">{g.data.note}</p>}
+          <ul class="docs">
+            {g.data.items.map((i) => (
+              <li><a href={i.href} rel="noopener">{i.title}</a><span class="pill">{i.format}</span></li>
+            ))}
+          </ul>
+        </section>
+      ))}
+    </div>
+  </section>
+</Base>
+<style>
+  .group { margin-bottom: 2.5rem; }
+  .group h2 { font-size: 1.3rem; margin-bottom: .3rem; }
+  .docs { list-style: none; padding: 0; margin: 0; border-top: 1px solid var(--line); }
+  .docs li { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: .75rem 0; border-bottom: 1px solid var(--line); }
+  .docs a { font-weight: 600; text-decoration: none; }
+</style>

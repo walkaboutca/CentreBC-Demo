@@ -1,0 +1,27 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getCollection, getEntry, render } from 'astro:content';
+import { fmtDate } from '../../lib/site';
+
+export async function getStaticPaths() {
+  const news = await getCollection('news');
+  return news.map((n) => ({ params: { id: n.id }, props: { n } }));
+}
+const { n } = Astro.props;
+const { Content } = await render(n);
+const riding = n.data.riding ? await getEntry(n.data.riding) : undefined;
+const hasBody = Boolean(n.body && n.body.trim());
+---
+<Base title={n.data.title} description={n.data.summary}>
+  <article class="section">
+    <div class="wrap narrow prose">
+      <p class="meta"><a href="/news">← News</a> · {fmtDate(n.data.date)}{riding && <> · <a href={`/ridings/${riding.id}`}>{riding.data.name}</a></>}</p>
+      <h1>{n.data.title}</h1>
+      <p class="lede">{n.data.summary}</p>
+      {hasBody && <Content />}
+      {n.data.externalUrl && (
+        <p><a class="btn btn-primary" href={n.data.externalUrl} rel="noopener">Read the full story →</a></p>
+      )}
+    </div>
+  </article>
+</Base>

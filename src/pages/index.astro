@@ -1,0 +1,91 @@
+---
+import Base from '../layouts/Base.astro';
+import { getHome, getSettings, getNews, fmtDate } from '../lib/site';
+import { getEntry } from 'astro:content';
+const h = await getHome();
+const s = await getSettings();
+const leader = await getEntry('team', 'mike-bernier');
+const news = (await getNews()).slice(0, 3);
+---
+<Base title={s.name} description={h.hero.lede}>
+  <section class="hero">
+    <div class="wrap hero-inner">
+      <span class="kicker">{h.hero.kicker}</span>
+      <h1>{h.hero.title}</h1>
+      <p class="lede">{h.hero.lede}</p>
+      <div class="btn-row">
+        <a class="btn btn-red" href="/donate">Donate</a>
+        <a class="btn btn-light" href="/membership">Become a Member</a>
+        <a class="btn btn-ghost on-dark" href="/volunteer">Volunteer</a>
+      </div>
+      <p class="sub"><a href="/ridings">Riding Associations</a> · <a href="/candidate">Become a Candidate</a></p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap intro">
+      <div class="prose">{h.intro.map((p) => <p class="big">{p}</p>)}</div>
+      {leader && (
+        <a class="leader card" href="/about/leader">
+          <span class="avatar" aria-hidden="true">MB</span>
+          <span>
+            <strong>{leader.data.name}</strong>
+            <span class="meta">CentreBC {leader.data.role}</span>
+            <em>"{h.leaderQuote}"</em>
+            <span class="more">Get to know Mike →</span>
+          </span>
+        </a>
+      )}
+    </div>
+  </section>
+
+  <section class="section tint">
+    <div class="wrap grid grid-2">
+      {h.sections.map((sec) => (
+        <article class="card">
+          <h3>{sec.title}</h3>
+          <p>{sec.text}</p>
+          <a href={sec.link.href}>{sec.link.label} →</a>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="head-row"><h2>Latest news</h2><a href="/news">All news →</a></div>
+      <div class="grid grid-3">
+        {news.map((n) => (
+          <a class="card news" href={`/news/${n.id}`}>
+            <span class="meta">{fmtDate(n.data.date)}</span>
+            <h3>{n.data.title}</h3>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .hero { background: radial-gradient(1200px 500px at 85% -10%, rgba(217,64,54,.35), transparent 60%), linear-gradient(135deg, var(--navy) 0%, var(--blue) 100%); color: #fff; padding: 5.5rem 0 5rem; }
+  .hero h1 { color: #fff; max-width: 820px; }
+  .hero .kicker { color: #ffb3ad; }
+  .hero .lede { color: rgba(255,255,255,.9); max-width: 680px; margin-bottom: 2rem; }
+  .on-dark { color: #fff; }
+  .on-dark:hover { background: #fff; color: var(--navy); border-color: #fff; }
+  .sub { margin-top: 1.25rem; font-size: .95rem; }
+  .sub a { color: #fff; }
+  .intro { display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: 3rem; align-items: center; }
+  .big { font-size: 1.3rem; }
+  .leader { display: flex; gap: 1.2rem; align-items: center; text-decoration: none; color: inherit; transition: box-shadow .15s; }
+  .leader:hover { box-shadow: 0 10px 30px rgba(37,51,77,.12); }
+  .leader strong { display: block; font-family: var(--head); color: var(--navy); font-size: 1.2rem; }
+  .leader em { display: block; margin: .4rem 0; color: var(--ink); }
+  .leader .more { color: var(--blue); font-weight: 600; }
+  .avatar { flex: none; width: 84px; height: 84px; border-radius: 50%; display: grid; place-items: center; background: var(--blue); color: #fff; font-family: var(--head); font-weight: 800; font-size: 1.6rem; }
+  .head-row { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; }
+  .news { text-decoration: none; color: inherit; }
+  .news h3 { font-size: 1.05rem; margin-top: .4rem; }
+  .news:hover h3 { color: var(--blue); }
+  @media (max-width: 900px) { .intro { grid-template-columns: 1fr; } .hero { padding: 3.5rem 0; } }
+</style>

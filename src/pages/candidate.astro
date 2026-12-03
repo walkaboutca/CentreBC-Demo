@@ -1,0 +1,18 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import Gateway from '../components/Gateway.astro';
+import { getApps } from '../lib/site';
+const apps = await getApps();
+---
+<Base title="Interested in Becoming a Candidate?" description="Help shape the future of British Columbia with CentreBC.">
+  <PageHead kicker="Get involved" title="Interested in Becoming a Candidate?" lede="Help shape the future of British Columbia with CentreBC." />
+  <section class="section">
+    <div class="wrap narrow prose">
+      <p>If you are interested in representing your community, tell us a little about yourself and the riding you are interested in. Our team will contact you about the process and next steps.</p>
+      <p><strong>This is an expression of interest, not a formal candidate application or a commitment to run.</strong></p>
+      <Gateway href={apps.candidateInterest} label="Express interest" />
+      <p>Not sure which riding to select? Choose "I'm not sure" and we can discuss it when we follow up. You can also <a href="/volunteer">get involved as a volunteer</a>.</p>
+    </div>
+  </section>
+</Base>

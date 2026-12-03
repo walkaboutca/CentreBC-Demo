@@ -1,0 +1,25 @@
+# Home page. Owner: Communications.
+hero:
+  kicker: "A new vision for British Columbia"
+  title: "Join us for a balanced approach to government."
+  lede: "CentreBC gives a voice to voters who want world-class public services supported by a strong, thriving private sector."
+
+intro:
+  - "We believe government works best when elected officials find common ground and focus on what truly matters to British Columbians — affordability, safety, and opportunity."
+  - "If you share our vision, join us in building a safer, more affordable, and more prosperous British Columbia."
+
+leaderQuote: "Putting people first and politics back on track."
+
+sections:
+  - title: "Our Core Values"
+    text: "At CentreBC, we're guided by values that put people first and politics back on track. These principles shape every policy we put forward and every decision we make."
+    link: { label: "Read our values", href: "/about/values" }
+  - title: "Our 2026 Platform"
+    text: "A balanced plan for British Columbia. Explore our commitments to make life more affordable, strengthen health care and education, keep communities safe and grow the economy."
+    link: { label: "Explore the platform", href: "/platform" }
+  - title: "Our Vision for B.C."
+    text: "A balanced approach to government that makes British Columbia a safer, more affordable, and more prosperous province."
+    link: { label: "Read our vision", href: "/about/vision" }
+  - title: "How we make policy"
+    text: "As a new political movement, CentreBC begins with values, evidence, and meaningful consultation — not ideology."
+    link: { label: "Our policy process", href: "/about/policy" }
